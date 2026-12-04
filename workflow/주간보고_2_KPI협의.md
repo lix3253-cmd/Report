@@ -14,9 +14,10 @@
 ## 2) Pilot 특성 반영을 위한 Gate별 공통 및 분리 KPI 구분
 
 **①** 양산 공정 확정과 양산 라인 검증 Gate는 공통 KPI, 그 사이 Gate는 pilot별 분리 KPI 적용\
-&emsp;a) 공정 선택과 양산 라인 판단은 JC, THA가 같은 기준으로 평가해야 비교와 확정이 가능하므로 공통 KPI로 운영\
-&emsp;b) 중간 Gate는 MP pilot과 R&D pilot의 역할 차이를 감안하여 KPI 분리\
-&emsp;c) Gate별 상세 KPI 항목은 별첨 1로 정리
+&emsp;a) Gate 2 공정 선택은 JC, THA가 같은 기준으로 평가해야 비교와 확정이 가능하므로 공통 KPI 적용\
+&emsp;b) Gate 6은 양산 라인 목표 KPI로 JC, THA 동일 지표 필요\
+&emsp;c) 중간 Gate는 MP pilot과 R&D pilot의 역할 차이를 감안하여 KPI 분리\
+&emsp;d) Gate별 상세 KPI 항목은 별첨 1로 정리
 
 [표. 1] Gate별 KPI 적용 구분
 | Gate | 적용 구분 | 구분 사유 |
