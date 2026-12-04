@@ -24,7 +24,7 @@
 |---|---|---|
 | Gate 2 | JC, THA 공통 KPI | 기존 공정과 대체 공정 종합 비교 평가 및 양산 공정 확정 |
 | Gate 3\~5 | MP pilot, R&D pilot 분리 KPI | pilot별 역할과 검증 목적 차이 반영 |
-| Gate 6 | JC, THA 공통 KPI | 양산 라인 대상 KPI |
+| Gate 6 | JC, THA 공통 KPI | 양산 라인 검증 |
 
 ## 별첨 1. Gate별 상세 KPI 항목
 [표. 4] JC, THA Gate별 상세 KPI 및 통과 기준 — Gate 2(공통), Gate 3\~5(JC, THA 각각), Gate 6(공통) 8행, 관리 영역, 상세 KPI, 통과 기준 모두 [협의중]
