@@ -19,7 +19,7 @@
 - 누적 기준 : 3.48 MW(356.9 kpcs) / 3.23 MW(331.5 kpcs), 92.9%, ▼0.25 MW(25.4 kpcs)
 - 투입 : 33.4 kpcs 투입(초기 계획 대비 129%, Catch-up 계획 대비 70%)으로 투입량 확대하여 주차 OC All 목표 달성
 - 가동 손실 : Co-dep clogging으로 총 23hr 손실(매주 월요일 사전 clogging 제거를 위한 생산 시작 지연 7hr, 생산 중 clogging 16hr)
-- 수율 : CW48 fgG 56.69%(CW47 65.87%), NULL 불량 41.81%로 높아 OC Good 18.23 kpcs(목표 대비 80.4%), 누적 OC Good 190.5 kpcs(55.8%)
+- 수율 : CW48 fpG 56.69%(CW47 65.87%), NULL 불량 41.81%로 높아 OC Good 18.23 kpcs(목표 대비 80.4%), 누적 OC Good 190.5 kpcs(55.8%)
 
 ## 2) Module 진행 사항
 
