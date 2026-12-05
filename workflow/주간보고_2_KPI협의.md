@@ -27,4 +27,4 @@
 | Gate 6 | JC, THA 공통 KPI | 양산 라인 검증 |
 
 ## 별첨 1. Gate별 상세 KPI 항목
-[표. 4] JC, THA Gate별 상세 KPI 및 통과 기준 — Gate 2(공통), Gate 3\~5(JC, THA 각각), Gate 6(공통) 8행, 관리 영역, 상세 KPI, 통과 기준 모두 [협의중]
+[표. 5] JC, THA Gate별 상세 KPI 및 통과 기준 — Gate 2(공통), Gate 3\~5(JC, THA 각각), Gate 6(공통) 8행, 관리 영역, 상세 KPI, 통과 기준 모두 [협의중]
