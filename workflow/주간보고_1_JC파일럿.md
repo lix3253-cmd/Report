@@ -14,7 +14,7 @@
 
 ③ (4.5MW BKM 생산) CW48(금) 기준 목표 / 실적
 
-\* OC Good → OC All 기준으로 생산 수량 변경
+- OC Good → OC All 기준으로 생산 수량 변경
 - 주차 기준 : 0.23 MW(23.6 kpcs) / 0.31 MW(32.2 kpcs), 136%, +0.08 MW(8.6 kpcs)
 - 누적 기준 : 3.48 MW(356.9 kpcs) / 3.23 MW(331.5 kpcs), 92.9%, ▼0.25 MW(25.4 kpcs)
 - 투입 : 33.4 kpcs 투입(초기 계획 대비 129%, Catch-up 계획 대비 70%)으로 투입량 확대하여 주차 OC All 목표 달성
@@ -25,7 +25,7 @@
 
 ① (생산) CW48(금) 기준 하반기 재인증/실증 모듈 누적 목표/실적 = 3,245매 / 2,332매(71.9%), ▼913매
 
-\* 출력·Sorting 생산 기준, 하반기 누적 달성률 57.5%
+- 출력·Sorting 생산 기준, 하반기 누적 달성률 57.5%
 
 ② (공손/수율) : 기포(Butyl-Glass 들뜸) 원인 확인 : Stack curing(140℃) 장시간 진행으로 Butyl 연화 + Post conditioning(60℃) Top-plate 가압·해제 시 Edge 응력 발생
 - Post conditioning 가압 Skip 및 20℃ 적용으로 Glass Bowing·Edge 잔류응력 저감
