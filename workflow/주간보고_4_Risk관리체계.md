@@ -14,7 +14,7 @@
 (그림: Docs 다이어그램, 슬라이드판 https://claude.ai/artifact/4yAA7R8XR9aNpiJXvEarCm)\
 [그림. 2] 상업화 Risk 8단계 관리 흐름 및 8대 관리 영역 소그룹 연계
 
-[표. 3] Risk 수준별 관리 기준
+> (Docs에서 사용자가 삭제함, 기록용으로만 남김) Risk 수준별 관리 기준
 | Risk 수준 | 판정 기준(Risk 점수) | 관리 방식 | 보고 |
 |---|---|---|---|
 | Very High | 20 이상 | 프로젝트 핵심 Risk로 총괄 조직 직접 관리 | 즉시 보고 [확인필요] |
