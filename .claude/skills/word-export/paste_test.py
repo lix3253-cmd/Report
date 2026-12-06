@@ -14,6 +14,7 @@ import sys
 
 import docx
 from docx.enum.text import WD_LINE_SPACING
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml.ns import qn
 from docx.shared import Pt
 
@@ -40,7 +41,14 @@ def main(src, outdir):
     body = t.element.body
     for el in list(s.element.body):
         if not el.tag.endswith("sectPr"):
-            body.insert(len(body) - 1, copy.deepcopy(el))
+            new = copy.deepcopy(el)
+            # 그림: 원본 이미지 파트를 대상 문서로 옮기고 관계 id를 바꿔 붙임 (Word 붙여넣기와 같게)
+            for blip in new.iter(qn("a:blip")):
+                rid = blip.get(qn("r:embed"))
+                if rid:
+                    img = s.part.related_parts[rid]
+                    blip.set(qn("r:embed"), t.part.relate_to(img, RT.IMAGE))
+            body.insert(len(body) - 1, new)
     path = os.path.join(outdir, "paste_test.docx")
     t.save(path)
     subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", outdir, path],

@@ -27,6 +27,7 @@ Claude Docs의 기본 Export(Word)는 번호를 글자로 내보내서 다른 Wo
    - 그 외: Claude Docs 문서를 `read`로 읽고, 본문을 scratchpad에 md로 **글자 그대로** 옮긴다. 문장을 다듬지 않는다.
      md 규칙은 `docx_report.py` 머리말 참고 (`^^` 세로 병합, `<<` 가로 병합, `<br>` 셀 안 줄바꿈, `**굵게**`).
    - export 도구의 base64 결과를 손으로 옮겨 적지 않는다 (한 글자만 틀려도 파일이 깨짐).
+   - **그림이 있으면**: HTML 내보내기와 `read`에는 그림이 없다(연결 블록이라 캡션만 남음). Claude Docs `export`를 `format: docx`로 불러 Docs의 Word 파일을 받는다. 결과가 커서 파일로 저장되면 그 JSON에서 `bytes_b64`를 디코드한다. 그다음 `word/media/image*.png`를 꺼내 흰 여백을 잘라 scratchpad에 두고, md의 `[그림. N]` 제목 줄 바로 위에 `![](figN.png)`를 넣는다. 그림 순서는 문서 순서(image1, image2, ...)와 같다.
 2. **변환**
    ```bash
    python3 .claude/skills/word-export/docx_report.py <입력> <출력.docx> --widths "<표1 열 너비cm>;<표2 ...>"

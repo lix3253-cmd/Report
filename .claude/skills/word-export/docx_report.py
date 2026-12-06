@@ -9,6 +9,7 @@
     `1.` → 1단계, `1)` → 2단계, `①` → 3단계, `a)` → 4단계, `i)` → 5단계, `-` → 바로 위 번호 아래 불릿
   번호 글자는 떼고 Word 다단계 자동 번호로 넣는다 (붙여넣어도 번호 유지).
 - `[표. N] 제목`, `[그림. N] 제목` 줄 → 표·그림 제목.
+- `![](그림.png)` 줄 → 그림(가운데, 본문 폭 16cm 이내). 상대 경로는 md 파일 기준. 그림 줄은 [그림. N] 제목 바로 위에 둔다.
 - `|`로 시작하는 줄 → 표. 첫 줄은 머리행, `|---|` 구분 줄은 무시.
     셀 값 `^^` = 위 칸과 세로 병합, `<<` = 왼쪽 칸과 가로 병합. 셀 안 줄바꿈은 `<br>`.
 - `**굵게**` 지원. `#`로 시작하는 줄(문서 제목)과 빈 줄은 건너뛴다.
@@ -19,6 +20,7 @@
 - 붙여넣을 파일의 기본 서식에 흔들리지 않도록 줄 간격, 격자 맞춤 해제, 행 높이, 테두리를 직접 지정한다.
 """
 import html as _html
+import os
 import re
 import sys
 from html.parser import HTMLParser
@@ -201,6 +203,23 @@ def plain(doc, text):
     p = doc.add_paragraph(style="Normal")
     _fixed_spacing(p, after=2)
     _runs(p, text, BODY_SIZE)
+    return p
+
+
+def picture(doc, path, max_cm=16.0):
+    """그림 한 장. 가운데 정렬, 본문 폭 안으로 줄임, 아래 [그림. N] 제목과 같은 페이지에 둠."""
+    from PIL import Image
+    with Image.open(path) as im:
+        w_px, h_px = im.size
+        dpi = im.info.get("dpi", (144, 144))[0] or 144
+    width_cm = min(max_cm, w_px / dpi * 2.54)
+    p = doc.add_paragraph(style="Normal")
+    _fixed_spacing(p, before=6, after=0)
+    # 줄 간격 고정값이면 그림이 잘리므로 1줄(배수)로 둠
+    p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.keep_with_next = True
+    p.add_run().add_picture(path, width=Cm(width_cm))
     return p
 
 
@@ -415,6 +434,13 @@ def build(src, out, widths=None):
             n_table += 1
             continue
         text = _html.unescape(body).strip(SPACES)
+        img = re.fullmatch(r"!\[[^\]]*\]\(([^)]+)\)", text)
+        if img:
+            path = img.group(1)
+            if not os.path.isabs(path):
+                path = os.path.join(os.path.dirname(os.path.abspath(src)), path)
+            picture(doc, path)
+            continue
         if not text or re.match(r"^\d{4}-\d{2}-\d{2}", text) or re.match(r"^[A-Z][a-z]{2} \d{1,2}, \d{4}", text):
             continue  # 빈 줄, 작성일과 작성자 줄
         if re.match(r"^\[(표|그림)\.", text):
